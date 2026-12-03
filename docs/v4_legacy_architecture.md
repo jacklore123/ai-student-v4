@@ -1,6 +1,6 @@
-# AI学生 · 教育预测引擎 v4 —— 代码文档
+# AI学生 · 教育预测引擎 v4 兼容内核文档
 
-> 文件: `ai学生_v4.py`（在 v3 的「学习轨迹系统」基础上新增「物理学习修炼化」，
+> 文件: `ai_student_legacy.py`（v5 中保留的 v4 兼容内核；在 v3 的「学习轨迹系统」基础上新增「物理学习修炼化」，
 > 未删除原有功能，未推倒重写）。本文档说明程序架构、v3/v4 新增能力、数据仓库结构与打包/自检方式。
 
 ## 一、程序概述
@@ -20,10 +20,10 @@
 ## 二、运行方式
 
 ```text
-python ai学生_v4.py                 # 启动图形界面
-python ai学生_v4.py --selftest      # 逻辑自检（无窗口）
-python ai学生_v4.py --smoke         # GUI 冒烟测试（自动开/关窗口）
-python ai学生_v4.py --test-video "视频路径"   # 命令行跑完整视频分析链路
+python ai_student_v5.py                 # 启动图形界面
+python ai_student_v5.py --selftest      # 逻辑自检（无窗口）
+python ai_student_v5.py --smoke         # GUI 冒烟测试（自动开/关窗口）
+python ai_student_v5.py --test-video "视频路径"   # 命令行跑完整视频分析链路
 ```
 
 配置自动保存到 `%USERPROFILE%\.ai_student_config.json`；数据仓库默认在
@@ -183,7 +183,7 @@ C:\ai_student_data\
 打包（PyInstaller onefile windowed）：
 
 ```text
-python -m PyInstaller --onefile --windowed --name "ai学生_v4" ai学生_v4.py
+python -m PyInstaller --onefile --windowed --name "ai学生_v5" ai_student_v5.py
 ```
 
 > 注意：本机 Python 3.14 将 Tcl/Tk 脚本库打包为 `libtcl9.0.4.zip` /

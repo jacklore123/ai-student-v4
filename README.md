@@ -1,12 +1,16 @@
-# AI学生 · 教育预测引擎（AI STUDENT）
+# AI学生 · 教育预测引擎 v5（AI STUDENT）
 
-> **本仓库 = AI学生 v4 / v4.1「修炼版」**（在 v3 雏形之上加入九字秘法修炼体系与教材投喂）。
+> **本仓库 = AI学生 v5.0 架构版本**。v4 / v4.1 的成熟学习引擎作为兼容内核保留，
+> 新版本引入模块化领域层、学习事件仓库、Provider 端口、诊断与自动测试。
 > 早期版本见 [ai-student](https://github.com/jacklore123/ai-student)（v3 雏形），
 > 批量解题工具见 [ai-student-nine-words](https://github.com/jacklore123/ai-student-nine-words)。
 
-一套 **单文件自包含** 的 Windows 桌面程序（Tkinter 深色界面），把「一个虚拟学生
+一套 Windows 桌面程序（Tkinter 深色界面），把「一个虚拟学生
 从 6 岁到 18 岁（K12，4380 天）的认知成长」做成**可模拟、可规划、可对话、可被
 摄像头观测、可记录成学习轨迹**的系统。
+
+> v5 核心升级：采用绞杀式重构。现有 GUI 与学习引擎可继续使用，新增能力建立在
+> 可测试、可替换的模块边界上。架构说明见 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 > v3 核心升级：在原有「学生状态模拟器」之上，新增 **学习轨迹系统**
 > （SkillState / ErrorRecord / LearningEpisode），让 4380 天真正产生结构化学习事件。
@@ -41,6 +45,24 @@
   Kimi / 通义 / 智谱 / 阿里云百炼等）。
 - JSON / CSV / JSONL 数据仓库、逐日 Word / Markdown / JSON 档案、训练语料生成。
 - `--selftest` / `--smoke` / `--test-video` 命令行自检与冒烟测试。
+- `--health` / `--runtime-status` / `--version` v5 运行环境诊断。
+
+## v5 架构能力
+
+- 领域层：类型化 `StudentProfile`、`LearningEvent`，事件带 schema 版本和唯一 ID。
+- 应用层：`LearningApplication` 统一编排会话、学习动作和结束事件。
+- 存储层：本地优先 JSONL 学习事件仓库，损坏数据显式报错。
+- Provider 层：统一模型接口与 Provider 目录，避免业务层绑死某一家厂商。
+- 兼容层：`ai_student_legacy.py` 承载已经稳定的 v4 GUI 与学习引擎。
+- 可观测性：`--health` 输出依赖、平台、目录和架构状态。
+- 测试与 CI：新增架构回归测试和 GitHub Actions。
+
+## 下载
+
+Windows 单文件程序发布在 [GitHub Releases](https://github.com/jacklore123/ai-student-v4/releases)：
+
+- `AI学生_v5.0_Win7-11_x64.exe`：推荐大多数电脑使用。
+- `AI学生_v5.0_Win7-11_x86.exe`：32 位 Windows 或 x64 无法启动时使用。
 
 ## 九字秘法 · 境界 · 榜位（v4 核心）
 
@@ -99,8 +121,8 @@
 命令行（适合批量与验证）：
 
 ```bash
-python ai学生_v4.py --ingest "F:\高中物理课本\物理必修一课本.pdf" --study 10
-python ai学生_v4.py --ingest "练习册文件夹" --out "教材语料"     # 只建地图不学习
+python ai_student_v5.py --ingest "F:\高中物理课本\物理必修一课本.pdf" --study 10
+python ai_student_v5.py --ingest "练习册文件夹" --out "教材语料"     # 只建地图不学习
 ```
 
 ### 支持的输入
@@ -164,11 +186,16 @@ python ai学生_v4.py --ingest "练习册文件夹" --out "教材语料"     # �
 ├── .gitignore                # 忽略二进制 / 密钥 / 生成物
 ├── .gitattributes            # 统一换行符，跨平台友好
 ├── requirements.txt          # Python 依赖
-├── ai学生_v4.py              # 主程序（单文件自包含）
-├── ai学生_v4_代码文档.md      # 架构与 v3→v4 升级说明
+├── ai_student_v5.py          # v5 桌面入口
+├── ai_student_legacy.py      # v4 成熟功能兼容内核
+├── ai_student_v5/            # v5 模块化应用层
+├── tests/                    # 自动回归测试
+├── ARCHITECTURE.md           # v5 分层与迁移路线
+├── CHANGELOG.md              # 版本变更记录
+├── docs/v4_legacy_architecture.md  # v4 兼容内核与 v3→v4 升级说明
 ├── 数据规范_0-100岁.txt       # 0–100 岁通用数据结构规范
 ├── 成长轨迹_4380天.xlsx       # 成长轨迹（Excel 版，默认不提交）
-├── ai学生_v4.exe             # 打包成品（默认不提交，发布到 Releases）
+├── ai学生_v5.exe             # Release 资产，不提交到源码分支
 └── ai学生_数据仓库/
     ├── 使用文档.md / .docx
     ├── 影像/                  # 录制的视频（默认不提交）
@@ -187,7 +214,7 @@ python ai学生_v4.py --ingest "练习册文件夹" --out "教材语料"     # �
 ### 1. 安装依赖
 
 ```bash
-# 建议 Python 3.10–3.12（3.14 打包 Tcl/Tk 需额外处理，见下文）
+# Windows 7 打包建议 Python 3.8；日常开发建议 Python 3.10–3.12
 pip install -r requirements.txt
 ```
 
@@ -197,10 +224,11 @@ pip install -r requirements.txt
 ### 2. 运行
 
 ```bash
-python ai学生_v4.py                    # 启动图形界面
-python ai学生_v4.py --selftest         # 逻辑自检（无窗口）
-python ai学生_v4.py --smoke            # GUI 冒烟测试
-python ai学生_v4.py --test-video "视频路径"   # 命令行跑完整视频分析链路
+python ai_student_v5.py                    # 启动图形界面
+python ai_student_v5.py --selftest         # 逻辑自检（无窗口）
+python ai_student_v5.py --smoke            # GUI 冒烟测试
+python ai_student_v5.py --health           # v5 运行环境诊断
+python ai_student_v5.py --test-video "视频路径"   # 命令行跑完整视频分析链路
 ```
 
 ### 3. 配置与数据位置
@@ -220,15 +248,14 @@ python ai学生_v4.py --test-video "视频路径"   # 命令行跑完整视频�
 ## 打包为 exe
 
 ```bash
-python -m PyInstaller --onefile --windowed --name "ai学生_v4" ai学生_v4.py
+python -m PyInstaller --onefile --windowed --name "ai学生_v5" ai_student_v5.py
 ```
 
 > 注意：Python 3.14 会把 Tcl/Tk 脚本库打包为 `libtcl9.0.4.zip` / `libtk9.0.4.zip`，
 > 直接运行时 `_tkinter` 找不到 `init.tcl`。打包前需先解压这两个 zip，并在打包命令中
 > 设置 `TCL_LIBRARY` 与 `TK_LIBRARY` 指向解压出的 `tcl_library` / `tk_library`。
 
-成品 `.exe` 已由 `.gitignore` 排除（二进制、体积大、难做版本 diff）。建议上传到
-GitHub Releases，见下文。
+成品 `.exe` 作为 GitHub Release 资产发布，不提交到源码分支。
 
 ## 关于数据仓库与隐私
 
@@ -277,6 +304,6 @@ gh repo create 你的仓库名 --public --source=. --remote=origin --push
 
 ### 发布 exe（可选）
 
-1. 本地打包得到 `ai学生_v4.exe`。
+1. 本地打包得到 `AI学生_v5.0_Win7-11_x64.exe` 或 x86 版本。
 2. 仓库页面点 `Releases → Create a new release`。
 3. 把 `.exe` 作为附件上传，这样下载者无需安装 Python。
