@@ -18,8 +18,8 @@
 
 ## 发布文件
 
-- `AI学生_v5.0_Win7-11_x64.exe`
-- `AI学生_v5.0_Win7-11_x86.exe`
+- `AI_Student_v5.0_Win7-11_x64.exe`
+- `AI_Student_v5.0_Win7-11_x86.exe`
 
 ## 验证
 

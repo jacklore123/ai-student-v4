@@ -61,8 +61,8 @@
 
 Windows 单文件程序发布在 [GitHub Releases](https://github.com/jacklore123/ai-student-v4/releases)：
 
-- `AI学生_v5.0_Win7-11_x64.exe`：推荐大多数电脑使用。
-- `AI学生_v5.0_Win7-11_x86.exe`：32 位 Windows 或 x64 无法启动时使用。
+- `AI_Student_v5.0_Win7-11_x64.exe`：推荐大多数电脑使用。
+- `AI_Student_v5.0_Win7-11_x86.exe`：32 位 Windows 或 x64 无法启动时使用。
 
 ## 九字秘法 · 境界 · 榜位（v4 核心）
 
@@ -304,6 +304,6 @@ gh repo create 你的仓库名 --public --source=. --remote=origin --push
 
 ### 发布 exe（可选）
 
-1. 本地打包得到 `AI学生_v5.0_Win7-11_x64.exe` 或 x86 版本。
+1. 本地打包得到 `AI_Student_v5.0_Win7-11_x64.exe` 或 x86 版本。
 2. 仓库页面点 `Releases → Create a new release`。
 3. 把 `.exe` 作为附件上传，这样下载者无需安装 Python。
