@@ -1,5 +1,9 @@
 # AI学生 · 教育预测引擎 v5（AI STUDENT）
 
+> **Typlore V6.0 认知智能版已发布**：新增 SQLite 证据底座、V5 影子同步、学情分析与可选 AI 导师；
+> V5 原有界面与学习引擎全部保留。请优先阅读 [README_V6.md](README_V6.md) 和
+> [V6_RELEASE_NOTES.md](V6_RELEASE_NOTES.md)。本文档保留为 V5 兼容内核说明。
+
 > **本仓库 = AI学生 v5.0 架构版本**。v4 / v4.1 的成熟学习引擎作为兼容内核保留，
 > 新版本引入模块化领域层、学习事件仓库、Provider 端口、诊断与自动测试。
 > 早期版本见 [ai-student](https://github.com/jacklore123/ai-student)（v3 雏形），

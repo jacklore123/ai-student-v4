@@ -35,11 +35,11 @@ def default_runtime_dir():
     return Path.home() / ".ai_student_v5"
 
 
-def health_report():
+def health_report(version="5.0.0"):
     runtime_dir = default_runtime_dir()
     return {
         "product": "AI Student",
-        "version": "5.0.0",
+        "version": version,
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "runtime_dir": str(runtime_dir),
@@ -54,5 +54,5 @@ def health_report():
     }
 
 
-def health_json():
-    return json.dumps(health_report(), ensure_ascii=False, indent=2)
+def health_json(version="5.0.0"):
+    return json.dumps(health_report(version), ensure_ascii=False, indent=2)
